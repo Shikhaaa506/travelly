@@ -1,5 +1,6 @@
 
 import TripPlanner from "./pages/TripPlanner";
+import MyTrips from "./pages/MyTrips";
 
 import { Routes, Route, Link } from "react-router-dom";
 import DestinationDetails from "./pages/DestinationDetails";
@@ -168,17 +169,12 @@ function App() {
               </a>
 
               <div className="hidden items-center gap-9 text-sm font-semibold md:flex">
-                <a href="#" className="text-[#FF704F]">Home</a>
-                <a href="#destinations" className="transition hover:text-[#FF704F]">
-                  Explore
-                </a>
-                <a href="#experiences" className="transition hover:text-[#FF704F]">
-                  Experiences
-                </a>
-                <a href="#about" className="transition hover:text-[#FF704F]">
-                  About us
-                </a>
-              </div>
+  <Link to="/" className="text-[#FF704F]">Home</Link>
+  <Link to="/#destinations">Explore</Link>
+  <Link to="/#experiences">Experiences</Link>
+  <Link to="/my-trips">My Trips</Link>
+  <Link to="/#about">About us</Link>
+</div>
 
               <div className="hidden items-center gap-4 md:flex">
                 <button className="text-sm font-bold transition hover:text-[#FF704F]">
@@ -654,6 +650,8 @@ function App() {
         path="/plan-trip/:slug"
         element={<TripPlanner />}
       />
+
+      <Route path="/my-trips" element={<MyTrips />} />
     </Routes>
   );
 }
